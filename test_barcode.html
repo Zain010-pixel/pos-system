@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Barcode Scanner Test</title>
+    <script>
+        let barcodeBuffer = '';
+        let barcodeTimeout;
+        
+        document.addEventListener('keydown', function(e) {
+            // Ignore if typing in input
+            if (e.target.tagName === 'INPUT') return;
+            
+            // Barcode scanners send numbers quickly
+            if (e.key >= '0' && e.key <= '9') {
+                clearTimeout(barcodeTimeout);
+                barcodeBuffer += e.key;
+                
+                // Show scanning
+                document.getElementById('status').textContent = 'Scanning: ' + barcodeBuffer;
+                
+                // Reset buffer after 100ms
+                barcodeTimeout = setTimeout(() => {
+                    barcodeBuffer = '';
+                    document.getElementById('status').textContent = 'Ready to scan';
+                }, 100);
+            } else if (e.key === 'Enter' && barcodeBuffer.length > 0) {
+                e.preventDefault();
+                const barcode = barcodeBuffer.trim();
+                barcodeBuffer = '';
+                
+                document.getElementById('status').textContent = 'Barcode detected: ' + barcode;
+                document.getElementById('result').value = barcode;
+            }
+        });
+        
+        function testAPI() {
+            const barcode = document.getElementById('result').value;
+            if (!barcode) {
+                alert('Please scan a barcode first');
+                return;
+            }
+            
+            fetch('http://localhost/manzar-pos/api/billing.php?action=search_barcode&barcode=' + encodeURIComponent(barcode))
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('apiResult').textContent = JSON.stringify(data, null, 2);
+                })
+                .catch(error => {
+                    document.getElementById('apiResult').textContent = 'Error: ' + error;
+                });
+        }
+    </script>
+</head>
+<body>
+    <h1>Barcode Scanner Test</h1>
+    <p>Scan a barcode with your scanner - it will be detected automatically!</p>
+    
+    <div id="status">Ready to scan</div>
+    
+    <input type="text" id="result" placeholder="Barcode will appear here" readonly>
+    <button onclick="testAPI()">Test API</button>
+    
+    <pre id="apiResult"></pre>
+</body>
+</html>

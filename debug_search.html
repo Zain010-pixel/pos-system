@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Search Debug Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f8fafc; }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .search-box { width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 6px; font-size: 16px; margin-bottom: 20px; }
+        .search-box:focus { border-color: #3b82f6; outline: none; }
+        .results { max-height: 300px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 6px; }
+        .result-item { padding: 12px; border-bottom: 1px solid #f1f5f9; cursor: pointer; transition: background 0.2s; }
+        .result-item:hover { background: #f8fafc; }
+        .result-item:last-child { border-bottom: none; }
+        .status { padding: 10px; border-radius: 6px; margin: 10px 0; }
+        .success { background: #dcfce7; color: #166534; }
+        .error { background: #fef2f2; color: #dc2626; }
+        .info { background: #eff6ff; color: #1e40af; }
+        .debug { background: #f8fafc; padding: 10px; border-radius: 4px; font-family: monospace; font-size: 12px; margin: 10px 0; white-space: pre-wrap; }
+        h1 { color: #1f2937; text-align: center; }
+        .btn { background: #3b82f6; color: white; padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer; margin: 10px 5px; }
+        .btn:hover { background: #2563eb; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Product Search Debug Test</h1>
+        
+        <div class="info">
+            <strong>Instructions:</strong> Type in the search box below to test product search functionality
+        </div>
+        
+        <input type="text" id="productSearch" class="search-box" placeholder="Type to search products...">
+        
+        <div id="results" class="results" style="display: none;"></div>
+        
+        <div id="status" class="status info">Ready to test...</div>
+        
+        <div id="debug" class="debug"></div>
+        
+        <div style="text-align: center; margin-top: 20px;">
+            <button class="btn" onclick="testDirectConnection()">Test Direct Database</button>
+            <button class="btn" onclick="testAJAXCall()">Test AJAX Call</button>
+            <button class="btn" onclick="openSalePage()">Open Sale Page</button>
+        </div>
+    </div>
+
+    <script>
+        let debugDiv = document.getElementById('debug');
+        let statusDiv = document.getElementById('status');
+        let resultsDiv = document.getElementById('results');
+        
+        function log(message) {
+            debugDiv.innerHTML += new Date().toLocaleTimeString() + ': ' + message + '\n';
+            debugDiv.scrollTop = debugDiv.scrollHeight;
+        }
+        
+        function setStatus(message, type = 'info') {
+            statusDiv.innerHTML = message;
+            statusDiv.className = 'status ' + type;
+        }
+        
+        // Test direct database connection
+        async function testDirectConnection() {
+            log('=== Testing Direct Database Connection ===');
+            try {
+                const response = await fetch('database_test.php');
+                const text = await response.text();
+                log('Database test response: ' + response.status);
+                log('Response length: ' + text.length + ' characters');
+                
+                try {
+                    const data = JSON.parse(text);
+                    log('Parsed JSON: ' + JSON.stringify(data, null, 2));
+                    
+                    if (data.success) {
+                        setStatus('✅ Database connection working', 'success');
+                        log('All database tests passed!');
+                        if (data.products && data.products.length > 0) {
+                            log('Sample products found:');
+                            data.products.forEach(product => {
+                                log('- ' + product.name + ' (Code: ' + product.product_code + ', Price: ₹' + product.sale_price + ')');
+                            });
+                        }
+                    } else {
+                        setStatus('❌ Database test failed: ' + data.message, 'error');
+                        log('Test failed at step: ' + data.step);
+                        if (data.details) {
+                            data.details.forEach(detail => {
+                                log('- ' + detail);
+                            });
+                        }
+                    }
+                } catch (jsonError) {
+                    log('JSON parse error: ' + jsonError.message);
+                    log('Raw response: ' + text.substring(0, 500));
+                    setStatus('❌ Invalid response from database test', 'error');
+                }
+            } catch (error) {
+                log('Database test error: ' + error.message);
+                setStatus('❌ Database test failed', 'error');
+            }
+        }
+        
+        // Test AJAX call to sale.php
+        async function testAJAXCall() {
+            log('=== Testing AJAX Call to sale.php ===');
+            try {
+                const formData = new FormData();
+                formData.append('action', 'search_product');
+                formData.append('search', 'l');
+                
+                const response = await fetch('sale.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                log('AJAX response status: ' + response.status);
+                log('Response headers: ' + JSON.stringify([...response.headers.entries()]));
+                
+                const text = await response.text();
+                log('Response text length: ' + text.length + ' characters');
+                log('Response preview: ' + text.substring(0, 500));
+                
+                if (response.ok) {
+                    try {
+                        const data = JSON.parse(text);
+                        log('Parsed JSON: ' + JSON.stringify(data, null, 2));
+                        if (data.success) {
+                            setStatus('✅ AJAX call successful', 'success');
+                        } else {
+                            setStatus('❌ AJAX call failed: ' + (data.message || 'Unknown error'), 'error');
+                        }
+                    } catch (jsonError) {
+                        log('JSON parse error: ' + jsonError.message);
+                        setStatus('❌ Invalid JSON response', 'error');
+                    }
+                } else {
+                    setStatus('❌ HTTP error: ' + response.status, 'error');
+                }
+            } catch (error) {
+                log('AJAX call error: ' + error.message);
+                setStatus('❌ AJAX call failed', 'error');
+            }
+        }
+        
+        // Search function (same as sale.php)
+        function searchProducts(query) {
+            log('=== PRODUCT SEARCH DEBUG ===');
+            log('Searching products for: "' + query + '"');
+            log('Results container: ' + resultsDiv);
+            
+            if (query.length === 0) {
+                log('Empty search - showing recent products');
+            }
+            
+            // Show loading state
+            resultsDiv.innerHTML = '<div style="padding: 12px; text-align: center; color: #64748b;">Searching...</div>';
+            resultsDiv.style.display = 'block';
+            
+            log('Making AJAX request to sale.php...');
+            
+            const formData = new FormData();
+            formData.append('action', 'search_product');
+            formData.append('search', query);
+            
+            fetch('sale.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                log('Product search response status: ' + response.status);
+                log('Response headers: ' + JSON.stringify([...response.headers.entries()]));
+                
+                if (!response.ok) {
+                    throw new Error('HTTP error! status: ' + response.status);
+                }
+                
+                return response.text();
+            })
+            .then(text => {
+                log('Raw response text: ' + text);
+                
+                try {
+                    const data = JSON.parse(text);
+                    log('Parsed JSON data: ' + JSON.stringify(data, null, 2));
+                    
+                    if (data.success) {
+                        log('Search successful, displaying results...');
+                        displayResults(data.products);
+                        setStatus('✅ Found ' + data.products.length + ' products', 'success');
+                    } else {
+                        log('Search failed: ' + data.message);
+                        resultsDiv.innerHTML = '<div style="padding: 12px; color: #dc2626;">Error: ' + data.message + '</div>';
+                        setStatus('❌ Search failed: ' + data.message, 'error');
+                    }
+                } catch (jsonError) {
+                    log('JSON parse error: ' + jsonError.message);
+                    resultsDiv.innerHTML = '<div style="padding: 12px; color: #dc2626;">Invalid response format</div>';
+                    setStatus('❌ Invalid response format', 'error');
+                }
+            })
+            .catch(error => {
+                log('Product search error: ' + error.message);
+                log('Error stack: ' + error.stack);
+                resultsDiv.innerHTML = '<div style="padding: 12px; color: #dc2626;">Network error: ' + error.message + '</div>';
+                setStatus('❌ Network error: ' + error.message, 'error');
+            });
+        }
+        
+        // Display results
+        function displayResults(products) {
+            if (products.length === 0) {
+                resultsDiv.innerHTML = '<div class="result-item">No products found</div>';
+            } else {
+                resultsDiv.innerHTML = products.map(product => `
+                    <div class="result-item" onclick="selectProduct(${product.id}, '${product.name}', '${product.product_code}', ${product.sale_price}, ${product.stock})">
+                        <div style="font-weight: 500;">${product.name}</div>
+                        <div style="font-size: 14px; color: #64748b;">
+                            Code: ${product.product_code} • Price: ₹${product.sale_price} • Stock: ${product.stock}
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            resultsDiv.style.display = 'block';
+        }
+        
+        // Select product
+        function selectProduct(id, name, code, price, stock) {
+            log('Selected product: ' + name + ' (ID: ' + id + ')');
+            setStatus('✅ Selected: ' + name, 'success');
+            
+            // Clear search
+            document.getElementById('productSearch').value = '';
+            resultsDiv.style.display = 'none';
+        }
+        
+        // Open sale page
+        function openSalePage() {
+            window.open('sale.php', '_blank');
+        }
+        
+        // Event listener
+        let searchTimeout;
+        document.getElementById('productSearch').addEventListener('input', function(e) {
+            clearTimeout(searchTimeout);
+            const query = e.target.value.trim();
+            
+            searchTimeout = setTimeout(() => {
+                searchProducts(query);
+            }, 300); // Debounce search
+        });
+        
+        // Focus event
+        document.getElementById('productSearch').addEventListener('focus', function() {
+            log('Search field focused - showing recent products');
+            searchProducts(''); // Empty search to get recent products
+        });
+        
+        // Initialize
+        log('Debug test page loaded successfully');
+        log('Click the test buttons to diagnose the issue');
+    </script>
+</body>
+</html>

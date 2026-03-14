@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Bill Generation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="p-8">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-2xl font-bold mb-4">Test Bill Generation - Pure HTML</h1>
+        
+        <button id="testBtn" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+            Test Bill Generation
+        </button>
+        
+        <div id="result" class="mt-4"></div>
+    </div>
+
+    <script>
+        // Test function
+        function testFunction() {
+            alert('JavaScript is working!');
+        }
+
+        // Bill generation function
+        function generateBill() {
+            console.log('Starting bill generation...');
+            
+            var billWindow = window.open('', '_blank', 'width=800,height=600');
+            
+            if (!billWindow) {
+                alert('Popup blocked! Please allow popups for this site.');
+                return;
+            }
+            
+            var billContent = '<html><head><title>Test Invoice</title>';
+            billContent += '<style>body{font-family:Arial;padding:20px;}';
+            billContent += '.header{text-align:center;margin-bottom:20px;}';
+            billContent += 'table{width:100%;border-collapse:collapse;}';
+            billContent += 'th,td{border:1px solid #ddd;padding:8px;text-align:left;}';
+            billContent += 'th{background:#f5f5f5;}.text-right{text-align:right;}';
+            billContent += '</style></head><body>';
+            
+            billContent += '<div class="header">';
+            billContent += '<h2>Manzar Computer</h2>';
+            billContent += '<h3>Invoice #TEST123</h3>';
+            billContent += '<p>Date: ' + new Date().toLocaleDateString() + '</p>';
+            billContent += '</div>';
+            
+            billContent += '<table>';
+            billContent += '<tr><th>Item</th><th>Price</th><th>Qty</th><th>Total</th></tr>';
+            billContent += '<tr><td>Test Product</td><td class="text-right">Rs.1000</td><td class="text-right">2</td><td class="text-right">Rs.2000</td></tr>';
+            billContent += '</table>';
+            
+            billContent += '<div style="margin-top:20px;">';
+            billContent += '<button onclick="window.print()">Print</button>';
+            billContent += '<button onclick="window.close()">Close</button>';
+            billContent += '</div>';
+            
+            billContent += '</body></html>';
+            
+            billWindow.document.write(billContent);
+            billWindow.document.close();
+            
+            document.getElementById('result').innerHTML = '<div class="bg-green-100 p-4 rounded">✅ Bill generated successfully!</div>';
+            console.log('✅ Bill generated successfully!');
+        }
+
+        // Event listener
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM loaded');
+            
+            var testBtn = document.getElementById('testBtn');
+            if (testBtn) {
+                testBtn.addEventListener('click', function() {
+                    console.log('Button clicked');
+                    generateBill();
+                });
+                console.log('Event listener added');
+            } else {
+                console.error('Button not found');
+            }
+        });
+    </script>
+</body>
+</html>

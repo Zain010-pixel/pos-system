@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bill Fix Instructions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="p-8">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-2xl font-bold mb-4">Bill Generation Fix</h1>
+        
+        <div class="bg-yellow-100 p-4 rounded mb-4">
+            <h2 class="font-bold mb-2">🔧 Quick Fix for Bill Generation</h2>
+            <p class="mb-2">The issue is function name conflicts. Here's the fix:</p>
+        </div>
+        
+        <div class="bg-blue-100 p-4 rounded mb-4">
+            <h3 class="font-bold mb-2">Step 1: Test Bill Generation</h3>
+            <p>Open <code>test_bill.php</code> in your browser to test if bill generation works.</p>
+            <a href="test_bill.php" target="_blank" class="bg-blue-500 text-white px-4 py-2 rounded inline-block">Test Bill Generation</a>
+        </div>
+        
+        <div class="bg-green-100 p-4 rounded mb-4">
+            <h3 class="font-bold mb-2">Step 2: Apply Fix to Main File</h3>
+            <p>Add this JavaScript code to <code>sale_clean.php</code> before the closing &lt;/script&gt; tag:</p>
+            <pre class="bg-gray-100 p-4 rounded text-sm overflow-x-auto"><code>// Fix bill generation button
+document.addEventListener('DOMContentLoaded', function() {
+    const btn = document.querySelector('button[onclick*="finalizeAndGenerateBill"]');
+    if (btn) {
+        btn.removeAttribute('onclick');
+        btn.addEventListener('click', function() {
+            alert('Bill generation fix applied! Now add the generatePrintableBillWithData function.');
+        });
+    }
+});</code></pre>
+        </div>
+        
+        <div class="bg-red-100 p-4 rounded">
+            <h3 class="font-bold mb-2">Step 3: Complete Fix</h3>
+            <p>The issue is that there are two functions with similar names:</p>
+            <ul class="list-disc list-inside">
+                <li><code>finalizeAndGenerateBill</code> (old function with server calls)</li>
+                <li><code>finalizeAndGenerateBill</code> (new simplified function)</li>
+            </ul>
+            <p>Remove the old function and keep only the new one.</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,183 @@
+[2026-02-18 19:16:06] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-02-18 19:45:57] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-02-18 19:46:55] User: Admin User | IP: ::1 | Action: Customer Created | Details: Customer: Zain Chaudhary
+[2026-02-18 19:50:29] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-02-21 11:37:11] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-02-21 11:50:27] User: Admin User | IP: ::1 | Action: Customer Created | Details: Customer: MUHAMMAD ZAIN UL ABIDEEN SAJID
+[2026-02-21 11:50:45] User: Admin User | IP: ::1 | Action: Supplier Created | Details: Supplier: Manzar Computer
+[2026-02-21 11:55:56] User: Admin User | IP: ::1 | Action: Customer Created | Details: Customer: saim
+[2026-02-21 12:11:16] User: Admin User | IP: ::1 | Action: Supplier Created | Details: Supplier: Manzar Computer
+[2026-02-22 11:06:36] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-02-22 12:01:43] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-02-22 12:09:27] User: Admin User | IP: ::1 | Action: Customer Deleted | Details: Customer ID: 4
+[2026-02-22 12:50:06] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-02-22 13:00:39] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-02-22 13:10:09] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-02-22 18:18:50] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-02-22 18:50:01] User: Admin User | IP: ::1 | Action: Product Created | Details: Product: mouse (Code: PRD20260001)
+[2026-02-22 19:48:01] User: Admin User | IP: ::1 | Action: Product Created | Details: Product: mouse (Code: PRD20260002)
+[2026-02-23 07:36:29] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-02-23 07:45:36] User: Admin User | IP: ::1 | Action: Expense Created | Details: Category: Utilities | Amount: 3545
+[2026-02-23 07:47:57] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-02-23 19:47:21] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-02-23 20:58:11] User: Admin User | IP: ::1 | Action: Product Deleted | Details: Product: mouse (ID: 2)
+[2026-02-23 21:12:12] User: Admin User | IP: ::1 | Action: Product Created | Details: Product: keyboard (Code: PRD20260002)
+[2026-02-23 21:32:46] User: Admin User | IP: ::1 | Action: Product Deleted | Details: Product: keyboard (ID: 3)
+[2026-02-23 21:42:33] User: Admin User | IP: ::1 | Action: Customer Deleted | Details: Customer ID: 5
+[2026-02-23 22:17:32] User: Admin User | IP: ::1 | Action: Customer Updated | Details: Customer: saim (ID: 3)
+[2026-02-23 22:17:34] User: Admin User | IP: ::1 | Action: Customer Updated | Details: Customer: saim (ID: 3)
+[2026-02-23 22:17:35] User: Admin User | IP: ::1 | Action: Customer Updated | Details: Customer: saim (ID: 3)
+[2026-02-23 22:17:49] User: Admin User | IP: ::1 | Action: Customer Updated | Details: Customer: saim (ID: 3)
+[2026-02-23 22:18:13] User: Admin User | IP: ::1 | Action: Customer Updated | Details: Customer: MUHAMMAD ZAIN UL ABIDEEN SAJID (ID: 2)
+[2026-02-23 22:20:19] User: Admin User | IP: ::1 | Action: Customer Updated | Details: Customer: MUHAMMAD ZAIN UL ABIDEEN SAJID (ID: 2)
+[2026-02-23 22:20:23] User: Admin User | IP: ::1 | Action: Customer Updated | Details: Customer: MUHAMMAD ZAIN UL ABIDEEN SAJID (ID: 2)
+[2026-02-23 22:20:26] User: Admin User | IP: ::1 | Action: Customer Updated | Details: Customer: MUHAMMAD ZAIN UL ABIDEEN SAJID (ID: 2)
+[2026-02-23 22:20:29] User: Admin User | IP: ::1 | Action: Customer Updated | Details: Customer: MUHAMMAD ZAIN UL ABIDEEN SAJID (ID: 2)
+[2026-02-23 22:20:31] User: Admin User | IP: ::1 | Action: Customer Updated | Details: Customer: MUHAMMAD ZAIN UL ABIDEEN SAJID (ID: 2)
+[2026-02-23 22:20:33] User: Admin User | IP: ::1 | Action: Customer Updated | Details: Customer: MUHAMMAD ZAIN UL ABIDEEN SAJID (ID: 2)
+[2026-02-23 22:22:41] User: Admin User | IP: ::1 | Action: Customer Updated | Details: Customer: MUHAMMAD ZAIN UL ABIDEEN SAJID (ID: 2)
+[2026-02-23 22:22:45] User: Admin User | IP: ::1 | Action: Customer Updated | Details: Customer: MUHAMMAD ZAIN UL ABIDEEN SAJID (ID: 2)
+[2026-02-23 22:22:49] User: Admin User | IP: ::1 | Action: Customer Updated | Details: Customer: MUHAMMAD ZAIN UL ABIDEEN SAJID (ID: 2)
+[2026-02-23 22:23:21] User: Admin User | IP: ::1 | Action: Customer Updated | Details: Customer: saim (ID: 3)
+[2026-02-23 22:23:29] User: Admin User | IP: ::1 | Action: Customer Updated | Details: Customer: saim (ID: 3)
+[2026-02-23 22:25:29] User: Admin User | IP: ::1 | Action: Customer Updated | Details: Customer: saim (ID: 3)
+[2026-02-23 22:28:58] User: Admin User | IP: ::1 | Action: Customer Updated | Details: Customer: saim (ID: 3)
+[2026-02-23 22:29:23] User: Admin User | IP: ::1 | Action: Customer Updated | Details: Customer: saim (ID: 3)
+[2026-02-23 22:30:47] User: Admin User | IP: ::1 | Action: Customer Updated | Details: Customer: saim (ID: 3)
+[2026-02-24 17:22:37] User: Admin User | IP: ::1 | Action: Customer Updated | Details: Customer: saim (ID: 3)
+[2026-02-24 17:32:19] User: Admin User | IP: ::1 | Action: Customer Created | Details: Customer: Zain Chaudhary
+[2026-02-24 17:32:26] User: Admin User | IP: ::1 | Action: Customer Created | Details: Customer: MUHAMMAD ZAIN UL ABIDEEN SAJID
+[2026-02-24 17:32:34] User: Admin User | IP: ::1 | Action: Customer Created | Details: Customer: Zain Chaudhary
+[2026-02-24 17:32:45] User: Admin User | IP: ::1 | Action: Customer Created | Details: Customer: Zain Chaudhary
+[2026-02-24 17:33:05] User: Admin User | IP: ::1 | Action: Customer Created | Details: Customer: Zain Chaudhary
+[2026-02-24 17:33:19] User: Admin User | IP: ::1 | Action: Customer Created | Details: Customer: Zain Chaudhary
+[2026-02-24 17:33:29] User: Admin User | IP: ::1 | Action: Customer Created | Details: Customer: Zain Chaudhary
+[2026-02-24 17:33:55] User: Admin User | IP: ::1 | Action: Customer Created | Details: Customer: Zain Chaudhary
+[2026-02-24 17:55:48] User: Admin User | IP: ::1 | Action: Supplier Created | Details: Supplier: Manzar Computer
+[2026-02-24 18:00:15] User: Admin User | IP: ::1 | Action: Supplier Updated | Details: Supplier: Manzar Computer (ID: 3)
+[2026-02-24 18:00:34] User: Admin User | IP: ::1 | Action: Supplier Created | Details: Supplier: Manzar Computer
+[2026-02-24 18:00:43] User: Admin User | IP: ::1 | Action: Supplier Created | Details: Supplier: Manzar Computer
+[2026-02-24 18:00:49] User: Admin User | IP: ::1 | Action: Supplier Created | Details: Supplier: Manzar Computer
+[2026-02-24 18:00:56] User: Admin User | IP: ::1 | Action: Supplier Created | Details: Supplier: Manzar Computer
+[2026-02-24 18:01:03] User: Admin User | IP: ::1 | Action: Supplier Created | Details: Supplier: Manzar Computer
+[2026-02-24 18:01:10] User: Admin User | IP: ::1 | Action: Supplier Created | Details: Supplier: Manzar Computer
+[2026-02-24 18:01:24] User: Admin User | IP: ::1 | Action: Supplier Created | Details: Supplier: Manzar Computer
+[2026-02-24 18:01:35] User: Admin User | IP: ::1 | Action: Supplier Created | Details: Supplier: Manzar Computer
+[2026-02-24 18:01:49] User: Admin User | IP: ::1 | Action: Supplier Created | Details: Supplier: jjn
+[2026-02-24 19:34:00] User: Admin User | IP: ::1 | Action: Product Created | Details: Product: keyboard (Code: PRD20260002)
+[2026-02-25 17:16:06] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-02-25 17:16:06] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-02-26 05:49:25] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-02-26 07:46:25] User: Admin User | IP: ::1 | Action: Product Created | Details: Product: floppy disl (Code: PRD20260003)
+[2026-02-27 07:08:50] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-02-27 18:11:04] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-02-28 13:14:51] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-02-28 13:53:02] User: Admin User | IP: ::1 | Action: Product Created | Details: Product: speaker (Code: PRD20260004)
+[2026-02-28 13:54:54] User: Admin User | IP: ::1 | Action: Supplier Created | Details: Supplier: chohan
+[2026-02-28 13:55:40] User: Admin User | IP: ::1 | Action: Product Created | Details: Product: keyboard (Code: PRD20260005)
+[2026-02-28 13:58:28] User: Admin User | IP: ::1 | Action: Supplier Deleted | Details: Supplier ID: 10
+[2026-02-28 13:58:38] User: Admin User | IP: ::1 | Action: Supplier Deleted | Details: Supplier ID: 11
+[2026-02-28 13:59:15] User: Admin User | IP: ::1 | Action: Customer Created | Details: Customer: asim
+[2026-03-01 04:17:01] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-03-02 08:06:13] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-03-02 16:03:55] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-03-02 17:07:51] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-03-03 01:14:27] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-03-03 07:30:17] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-03-03 09:43:04] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-03-03 10:01:04] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 55
+[2026-03-03 11:26:42] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-03-03 11:47:30] User: Admin User | IP: ::1 | Action: Product Created | Details: Product: La0216800691 (Code: PRD20260006)
+[2026-03-03 11:50:48] User: Admin User | IP: ::1 | Action: Product Created | Details: Product: sim (Code: PRD20260007)
+[2026-03-04 09:19:49] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-03-06 04:49:57] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-03-07 10:40:46] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-03-07 10:48:57] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 58
+[2026-03-07 15:23:26] User: Admin User | IP: ::1 | Action: Product Created | Details: Product: barcode (Code: PRD20260008)
+[2026-03-07 18:32:31] User: Admin User | IP: ::1 | Action: Payment Updated | Details: Invoice ID: 47, New Paid Amount: 1620
+[2026-03-07 18:32:56] User: Admin User | IP: ::1 | Action: Payment Updated | Details: Invoice ID: 47, New Paid Amount: 1920
+[2026-03-07 18:33:13] User: Admin User | IP: ::1 | Action: Payment Updated | Details: Invoice ID: 46, New Paid Amount: 130
+[2026-03-11 02:58:37] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-03-11 04:19:08] User: Admin User | IP: ::1 | Action: Product Updated | Details: Product: Dell Laptop Core i5 (ID: 11)
+[2026-03-11 16:20:22] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-03-12 02:14:57] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-03-12 03:22:53] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-03-12 07:47:31] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-03-12 12:19:05] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-03-12 13:43:12] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-03-13 05:02:26] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-03-13 05:25:36] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-03-13 08:01:55] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-03-13 09:07:58] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 143
+[2026-03-13 09:09:40] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 149
+[2026-03-13 10:09:38] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-03-13 10:58:32] User: Admin User | IP: ::1 | Action: Invoice Updated | Details: Invoice ID: 85, Returns processed
+[2026-03-13 12:22:50] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-03-13 12:27:20] User: Admin User | IP: ::1 | Action: Product Created | Details: Product: perfume1 (Code: PRD20260009)
+[2026-03-13 12:42:41] User: Admin User | IP: ::1 | Action: Product Created | Details: Product: perfume (Code: PRD20260010)
+[2026-03-13 12:46:49] User: Admin User | IP: ::1 | Action: Product Created | Details: Product: RPpurse (Code: PRD20260011)
+[2026-03-13 12:50:39] User: Admin User | IP: ::1 | Action: Product Created | Details: Product: box (Code: PRD20260012)
+[2026-03-13 12:52:38] User: Admin User | IP: ::1 | Action: Payment Updated | Details: Invoice ID: 141, New Paid Amount: 100
+[2026-03-13 12:54:11] User: Admin User | IP: ::1 | Action: Invoice Updated | Details: Invoice ID: 144, Returns processed
+[2026-03-13 13:01:13] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-03-13 13:15:34] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-03-14 06:04:16] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-03-14 06:05:13] User: Admin User | IP: ::1 | Action: Product Deleted | Details: Product: RPpurse (ID: 28)
+[2026-03-14 06:41:13] User: Admin User | IP: ::1 | Action: Product Updated | Details: Product: box (ID: 29)
+[2026-03-14 07:25:17] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 152
+[2026-03-14 07:25:23] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 151
+[2026-03-14 07:25:41] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 150
+[2026-03-14 07:25:49] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 148
+[2026-03-14 07:26:05] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 147
+[2026-03-14 07:34:03] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 129
+[2026-03-14 07:34:44] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 130
+[2026-03-14 07:34:53] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 146
+[2026-03-14 07:34:58] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 145
+[2026-03-14 07:35:03] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 144
+[2026-03-14 07:35:08] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 142
+[2026-03-14 07:35:42] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 141
+[2026-03-14 07:35:48] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 140
+[2026-03-14 07:35:52] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 139
+[2026-03-14 07:35:58] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 138
+[2026-03-14 07:36:03] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 137
+[2026-03-14 07:36:11] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 136
+[2026-03-14 07:36:16] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 135
+[2026-03-14 07:36:23] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 134
+[2026-03-14 07:36:29] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 133
+[2026-03-14 07:36:38] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 132
+[2026-03-14 07:36:43] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 131
+[2026-03-14 07:36:49] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 128
+[2026-03-14 07:36:55] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 127
+[2026-03-14 07:37:00] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 126
+[2026-03-14 07:37:04] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 125
+[2026-03-14 07:37:08] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 124
+[2026-03-14 07:37:12] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 123
+[2026-03-14 07:37:17] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 116
+[2026-03-14 07:37:24] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 122
+[2026-03-14 07:37:40] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 121
+[2026-03-14 07:37:47] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 120
+[2026-03-14 07:37:51] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 119
+[2026-03-14 07:37:55] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 118
+[2026-03-14 07:38:00] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 117
+[2026-03-14 07:38:04] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 115
+[2026-03-14 07:38:09] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 114
+[2026-03-14 07:38:14] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 113
+[2026-03-14 07:40:21] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 112
+[2026-03-14 07:41:55] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 111
+[2026-03-14 07:42:00] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 110
+[2026-03-14 07:42:06] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 109
+[2026-03-14 07:56:51] User: Admin User | IP: ::1 | Action: Invoice Deleted | Details: Invoice ID: 1
+[2026-03-14 08:26:53] User: Admin User | IP: ::1 | Action: Expense Deleted | Details: ID: 1 | Category: Utilities | Amount: 3545.00
+[2026-03-14 09:05:22] User: Admin User | IP: ::1 | Action: Stock Restocked | Details: Product: box | Quantity: 15
+[2026-03-14 10:26:44] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-03-14 10:52:53] User: Admin User | IP: ::1 | Action: Product Created | Details: Product: helmet 3 (Code: PRD260314105253891, Barcode: 847499348799)
+[2026-03-14 10:56:00] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-03-14 10:56:51] User: Admin User | IP: ::1 | Action: Product Created | Details: Product: chain (Code: PRD260314105651674, Barcode: 983738928289)
+[2026-03-14 11:01:57] User: Admin User | IP: ::1 | Action: Product Created | Details: Product: chair (Code: fw8387789200, Barcode: fw8387789200)
+[2026-03-14 11:05:56] User: Admin User | IP: ::1 | Action: Product Created | Details: Product: sunblock (Code: 5060453450819, Barcode: 5060453450819)
+[2026-03-14 17:07:09] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com
+[2026-03-14 17:11:00] User: Admin User | IP: ::1 | Action: Product Created | Details: Product: cap (Code: 234567898765, Barcode: 234567898765)
+[2026-03-14 18:06:27] User: Admin User | IP: ::1 | Action: Product Created | Details: Product: book (Code: 9781847941831, Barcode: 9781847941831)
+[2026-03-14 18:12:25] User: Admin User | IP: ::1 | Action: Product Deleted | Details: Product: book (ID: 36)
+[2026-03-14 19:51:00] User: Admin User | IP: ::1 | Action: Invoice Updated | Details: Invoice ID: 14, Returns processed
+[2026-03-14 20:13:38] User: Admin User | IP: ::1 | Action: Login | Details: User logged in: admin@manzarpos.com

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Camera Barcode Scanner Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/quagga/0.12.1/quagga.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/quagga/0.12.1/quagga.min.js"></script>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-3xl font-bold mb-6 text-center">📷 Camera Barcode Scanner Test</h1>
+        
+        <div class="bg-white rounded-lg shadow-lg p-6">
+            <!-- Camera View -->
+            <div class="mb-6">
+                <h2 class="text-xl font-semibold mb-4 flex items-center">
+                    <i class="fas fa-camera mr-2 text-green-600"></i>
+                    Live Camera View
+                </h2>
+                
+                <div class="relative">
+                    <video id="cameraVideo" class="w-full h-64 bg-black rounded-lg object-cover" autoplay playsinline></video>
+                    <canvas id="scanCanvas" class="hidden"></canvas>
+                    
+                    <!-- Scanner Overlay -->
+                    <div class="absolute inset-0 pointer-events-none">
+                        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                            <div class="w-64 h-32 border-2 border-green-400 rounded-lg">
+                                <div class="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-green-400 rounded-tl-lg"></div>
+                                <div class="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-green-400 rounded-tr-lg"></div>
+                                <div class="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-green-400 rounded-bl-lg"></div>
+                                <div class="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-green-400 rounded-br-lg"></div>
+                                
+                                <!-- Scanning Line -->
+                                <div class="absolute top-0 left-0 right-0 h-0.5 bg-red-500 animate-pulse"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Camera Status -->
+                    <div id="cameraStatus" class="absolute top-4 left-4 bg-black bg-opacity-70 text-white px-3 py-1 rounded-full text-sm">
+                        <i class="fas fa-circle text-red-500 mr-2 animate-pulse"></i>
+                        Camera Off
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Camera Controls -->
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold mb-3">Camera Controls</h3>
+                <div class="flex items-center justify-center space-x-4">
+                    <button onclick="startCamera()" class="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition flex items-center">
+                        <i class="fas fa-video mr-2"></i>
+                        Start Camera
+                    </button>
+                    
+                    <button onclick="stopCamera()" class="px-6 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 transition flex items-center">
+                        <i class="fas fa-stop mr-2"></i>
+                        Stop Camera
+                    </button>
+                    
+                    <button onclick="switchCamera()" class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition flex items-center">
+                        <i class="fas fa-sync-alt mr-2"></i>
+                        Switch Camera
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Test Results -->
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold mb-3">Scan Results</h3>
+                <div id="scanResults" class="p-4 bg-gray-100 rounded-lg min-h-[100px]">
+                    <p class="text-gray-500 text-center">No barcode scanned yet...</p>
+                </div>
+            </div>
+            
+            <!-- Instructions -->
+            <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <h3 class="font-semibold text-blue-800 mb-2">📋 Instructions:</h3>
+                <ul class="text-sm text-blue-700 space-y-1">
+                    <li>• Click "Start Camera" to activate the camera</li>
+                    <li>• Position a barcode within the green scanning frame</li>
+                    <li>• The scanner will automatically detect barcodes</li>
+                    <li>• Works with Code 128, EAN, UPC, Code 39 formats</li>
+                    <li>• Test with real barcodes or use "Test Scan" button</li>
+                </ul>
+            </div>
+            
+            <!-- Test Controls -->
+            <div class="mt-6 text-center">
+                <button onclick="testScan()" class="px-6 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition">
+                    <i class="fas fa-qrcode mr-2"></i>
+                    Test Simulated Scan
+                </button>
+            </div>
+        </div>
+        
+        <!-- Live Billing Link -->
+        <div class="mt-8 text-center">
+            <a href="http://localhost/manzar-pos/billing.php" target="_blank" class="inline-block px-6 py-3 bg-gradient-to-r from-green-600 to-blue-600 text-white rounded-lg hover:from-green-700 hover:to-blue-700 font-semibold">
+                <i class="fas fa-external-link-alt mr-2"></i>
+                Open Live Billing Page with Camera
+            </a>
+        </div>
+    </div>
+
+    <script>
+        let cameraStream = null;
+        let currentCamera = 'environment';
+        let scanInterval = null;
+        
+        function playBeep(frequency = 800, duration = 100) {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = frequency;
+            oscillator.type = 'sine';
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration / 1000);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + duration / 1000);
+        }
+        
+        async function startCamera() {
+            try {
+                const video = document.getElementById('cameraVideo');
+                const status = document.getElementById('cameraStatus');
+                
+                // Stop any existing stream
+                if (cameraStream) {
+                    cameraStream.getTracks().forEach(track => track.stop());
+                }
+                
+                // Request camera access
+                const constraints = {
+                    video: {
+                        facingMode: currentCamera,
+                        width: { ideal: 1280 },
+                        height: { ideal: 720 }
+                    }
+                };
+                
+                cameraStream = await navigator.mediaDevices.getUserMedia(constraints);
+                video.srcObject = cameraStream;
+                
+                // Update status
+                status.innerHTML = '<i class="fas fa-circle text-green-500 mr-2 animate-pulse"></i>Camera Active';
+                status.classList.remove('bg-red-600');
+                status.classList.add('bg-green-600');
+                
+                // Start barcode scanning
+                startBarcodeScanning();
+                
+                updateResults('✅ Camera started successfully!', 'success');
+                
+            } catch (error) {
+                console.error('Camera error:', error);
+                document.getElementById('cameraStatus').innerHTML = '<i class="fas fa-exclamation-triangle text-yellow-500 mr-2"></i>Camera Error';
+                
+                let errorMessage = 'Camera error: ' + error.message;
+                if (error.name === 'NotAllowedError') {
+                    errorMessage = '❌ Camera access denied. Please allow camera permissions.';
+                } else if (error.name === 'NotFoundError') {
+                    errorMessage = '❌ No camera found on this device.';
+                }
+                
+                updateResults(errorMessage, 'error');
+            }
+        }
+        
+        function stopCamera() {
+            try {
+                if (cameraStream) {
+                    cameraStream.getTracks().forEach(track => track.stop());
+                    cameraStream = null;
+                }
+                
+                const video = document.getElementById('cameraVideo');
+                video.srcObject = null;
+                
+                const status = document.getElementById('cameraStatus');
+                status.innerHTML = '<i class="fas fa-circle text-red-500 mr-2 animate-pulse"></i>Camera Off';
+                status.classList.remove('bg-green-600');
+                status.classList.add('bg-red-600');
+                
+                // Stop barcode scanning
+                stopBarcodeScanning();
+                
+                updateResults('📷 Camera stopped', 'info');
+                
+            } catch (error) {
+                console.error('Error stopping camera:', error);
+            }
+        }
+        
+        async function switchCamera() {
+            currentCamera = currentCamera === 'environment' ? 'user' : 'environment';
+            
+            if (cameraStream) {
+                await startCamera();
+                const cameraType = currentCamera === 'environment' ? 'back' : 'front';
+                updateResults(`📷 Switched to ${cameraType} camera`, 'info');
+            }
+        }
+        
+        function startBarcodeScanning() {
+            if (typeof Quagga !== 'undefined') {
+                Quagga.init({
+                    inputStream: {
+                        name: "Live",
+                        type: "LiveStream",
+                        target: document.querySelector('#cameraVideo'),
+                        constraints: {
+                            facingMode: currentCamera,
+                            width: 640,
+                            height: 480
+                        }
+                    },
+                    locator: {
+                        patchSize: "medium",
+                        halfSample: true
+                    },
+                    numOfWorkers: 2,
+                    decoder: {
+                        readers: [
+                            "code_128_reader",
+                            "ean_reader",
+                            "ean_8_reader",
+                            "code_39_reader",
+                            "codabar_reader",
+                            "upc_reader",
+                            "upc_e_reader"
+                        ]
+                    },
+                    locate: true
+                }, function(err) {
+                    if (err) {
+                        console.error('Quagga initialization error:', err);
+                        updateResults('❌ Barcode scanner initialization failed', 'error');
+                        startSimulatedScanning();
+                        return;
+                    }
+                    
+                    Quagga.start();
+                    updateResults('✅ Real barcode scanner active!', 'success');
+                });
+                
+                Quagga.onDetected(function(result) {
+                    const code = result.codeResult.code;
+                    
+                    if (code && code.length >= 6) {
+                        flashScannerFrame();
+                        playBeep();
+                        updateResults(`🎯 Barcode detected: ${code}`, 'success');
+                        
+                        // Test with API
+                        testBarcodeAPI(code);
+                    }
+                });
+            } else {
+                startSimulatedScanning();
+            }
+        }
+        
+        function startSimulatedScanning() {
+            updateResults('📷 Using simulated scanner (demo mode)', 'info');
+            
+            scanInterval = setInterval(() => {
+                if (Math.random() < 0.02) {
+                    const mockBarcodes = ['123456789012', '987654321098', '555555555555'];
+                    const randomBarcode = mockBarcodes[Math.floor(Math.random() * mockBarcodes.length)];
+                    
+                    flashScannerFrame();
+                    playBeep();
+                    updateResults(`🎯 Simulated barcode: ${randomBarcode}`, 'success');
+                    
+                    testBarcodeAPI(randomBarcode);
+                }
+            }, 4000);
+        }
+        
+        function stopBarcodeScanning() {
+            if (typeof Quagga !== 'undefined' && Quagga.initialized) {
+                Quagga.stop();
+            }
+            
+            if (scanInterval) {
+                clearInterval(scanInterval);
+                scanInterval = null;
+            }
+        }
+        
+        function flashScannerFrame() {
+            const frame = document.querySelector('.border-green-400');
+            if (frame) {
+                frame.classList.add('border-green-600', 'bg-green-100');
+                setTimeout(() => {
+                    frame.classList.remove('border-green-600', 'bg-green-100');
+                }, 300);
+            }
+        }
+        
+        function testScan() {
+            const testBarcode = '123456789012';
+            flashScannerFrame();
+            playBeep(1000, 150);
+            updateResults(`🧪 Test scan: ${testBarcode}`, 'info');
+            testBarcodeAPI(testBarcode);
+        }
+        
+        function testBarcodeAPI(barcode) {
+            updateResults(`🔍 Testing API with barcode: ${barcode}`, 'info');
+            
+            fetch('http://localhost/manzar-pos/api/billing.php?action=search_barcode&barcode=' + encodeURIComponent(barcode))
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success && data.product) {
+                        updateResults(`✅ Product found: ${data.product.name} - $${data.product.sale_price}`, 'success');
+                    } else {
+                        updateResults(`❌ Product not found for barcode: ${barcode}`, 'error');
+                    }
+                })
+                .catch(error => {
+                    updateResults(`❌ API Error: ${error}`, 'error');
+                });
+        }
+        
+        function updateResults(message, type = 'info') {
+            const resultsDiv = document.getElementById('scanResults');
+            const timestamp = new Date().toLocaleTimeString();
+            
+            let colorClass = 'text-gray-700';
+            let icon = '📋';
+            
+            switch(type) {
+                case 'success':
+                    colorClass = 'text-green-700';
+                    icon = '✅';
+                    break;
+                case 'error':
+                    colorClass = 'text-red-700';
+                    icon = '❌';
+                    break;
+                case 'info':
+                    colorClass = 'text-blue-700';
+                    icon = 'ℹ️';
+                    break;
+            }
+            
+            resultsDiv.innerHTML = `
+                <div class="${colorClass} mb-2">
+                    <span class="font-semibold">${icon} [${timestamp}]</span> ${message}
+                </div>
+            ` + resultsDiv.innerHTML;
+            
+            // Keep only last 5 messages
+            const messages = resultsDiv.innerHTML.split('</div>');
+            if (messages.length > 5) {
+                resultsDiv.innerHTML = messages.slice(0, 5).join('</div>');
+            }
+        }
+        
+        // Auto-start camera on page load
+        window.onload = function() {
+            setTimeout(() => {
+                updateResults('📷 Camera scanner test page loaded', 'info');
+            }, 500);
+        };
+    </script>
+</body>
+</html>

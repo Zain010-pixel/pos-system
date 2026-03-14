@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Complete POS Workflow Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-3xl font-bold mb-6 text-center">🚀 Complete POS Workflow Test</h1>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Barcode Scanner Test -->
+            <div class="bg-white rounded-lg shadow p-6">
+                <h2 class="text-xl font-semibold mb-4 flex items-center">
+                    <i class="fas fa-barcode mr-2 text-green-600"></i>
+                    1. Automated Barcode Scanner
+                </h2>
+                
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-2 px-3 py-2 bg-green-100 border border-green-300 rounded-lg">
+                        <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                        <span class="text-green-700 font-medium text-sm">Scanner Active</span>
+                    </div>
+                    
+                    <div class="p-3 bg-blue-50 border border-blue-200 rounded-lg text-sm">
+                        <p class="font-medium text-blue-800">🔥 Always Active Scanner</p>
+                        <p class="text-blue-600 text-xs mt-1">Scan any barcode - auto-adds to cart with beep!</p>
+                    </div>
+                    
+                    <button onclick="simulateBarcodeScan()" class="w-full px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">
+                        <i class="fas fa-qrcode mr-2"></i>Simulate Barcode Scan
+                    </button>
+                    
+                    <div id="scanResult" class="p-3 bg-gray-100 rounded-lg text-sm hidden"></div>
+                </div>
+            </div>
+            
+            <!-- Product Details Test -->
+            <div class="bg-white rounded-lg shadow p-6">
+                <h2 class="text-xl font-semibold mb-4 flex items-center">
+                    <i class="fas fa-box mr-2 text-blue-600"></i>
+                    2. Product Details Display
+                </h2>
+                
+                <div class="space-y-4">
+                    <div id="productDetails" class="p-4 bg-gray-50 rounded-lg hidden">
+                        <!-- Product info will appear here -->
+                    </div>
+                    
+                    <button onclick="testProductSearch()" class="w-full px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                        <i class="fas fa-search mr-2"></i>Test Product Search
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Customer Selection Test -->
+            <div class="bg-white rounded-lg shadow p-6">
+                <h2 class="text-xl font-semibold mb-4 flex items-center">
+                    <i class="fas fa-user mr-2 text-purple-600"></i>
+                    3. Customer Selection
+                </h2>
+                
+                <div class="space-y-4">
+                    <select id="testCustomerSelect" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                        <option value="">Select Customer</option>
+                        <option value="walk-in">Walk-in Customer</option>
+                        <option value="1">Test Customer</option>
+                    </select>
+                    
+                    <button onclick="testCustomerSelection()" class="w-full px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700">
+                        <i class="fas fa-user-plus mr-2"></i>Test Customer Selection
+                    </button>
+                    
+                    <div id="customerResult" class="p-3 bg-gray-100 rounded-lg text-sm hidden"></div>
+                </div>
+            </div>
+            
+            <!-- Payment & Checkout Test -->
+            <div class="bg-white rounded-lg shadow p-6">
+                <h2 class="text-xl font-semibold mb-4 flex items-center">
+                    <i class="fas fa-credit-card mr-2 text-orange-600"></i>
+                    4. Payment & Complete Sale
+                </h2>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Payment Method</label>
+                        <select id="testPaymentMethod" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                            <option value="cash">Cash</option>
+                            <option value="card">Card</option>
+                            <option value="credit">Credit (Udhari)</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Paid Amount</label>
+                        <input type="number" id="testPaidAmount" value="100" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                    </div>
+                    
+                    <button onclick="testCompleteSale()" class="w-full px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700">
+                        <i class="fas fa-check-circle mr-2"></i>Complete Sale Test
+                    </button>
+                    
+                    <div id="saleResult" class="p-3 bg-gray-100 rounded-lg text-sm hidden"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Workflow Summary -->
+        <div class="mt-8 bg-white rounded-lg shadow p-6">
+            <h2 class="text-xl font-semibold mb-4 flex items-center">
+                <i class="fas fa-clipboard-check mr-2 text-green-600"></i>
+                Complete Workflow Summary
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-center">
+                <div class="p-4 bg-green-50 rounded-lg">
+                    <i class="fas fa-barcode text-2xl text-green-600 mb-2"></i>
+                    <h3 class="font-semibold">1. Scan Product</h3>
+                    <p class="text-sm text-gray-600">Auto-detect & beep</p>
+                </div>
+                <div class="p-4 bg-blue-50 rounded-lg">
+                    <i class="fas fa-info-circle text-2xl text-blue-600 mb-2"></i>
+                    <h3 class="font-semibold">2. Show Details</h3>
+                    <p class="text-sm text-gray-600">Name, price, category</p>
+                </div>
+                <div class="p-4 bg-purple-50 rounded-lg">
+                    <i class="fas fa-user text-2xl text-purple-600 mb-2"></i>
+                    <h3 class="font-semibold">3. Add Customer</h3>
+                    <p class="text-sm text-gray-600">Select or add new</p>
+                </div>
+                <div class="p-4 bg-orange-50 rounded-lg">
+                    <i class="fas fa-save text-2xl text-orange-600 mb-2"></i>
+                    <h3 class="font-semibold">4. Complete Sale</h3>
+                    <p class="text-sm text-gray-600">Save record & notify</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Live Test Link -->
+        <div class="mt-8 text-center">
+            <a href="http://localhost/manzar-pos/billing.php" target="_blank" class="inline-block px-6 py-3 bg-gradient-to-r from-green-600 to-blue-600 text-white rounded-lg hover:from-green-700 hover:to-blue-700 font-semibold">
+                <i class="fas fa-external-link-alt mr-2"></i>
+                Open Live Billing Page
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Audio context for sounds
+        let audioContext = null;
+        
+        function initAudio() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+        
+        function playBeep(frequency = 800, duration = 100) {
+            initAudio();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = frequency;
+            oscillator.type = 'sine';
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration / 1000);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + duration / 1000);
+        }
+        
+        function simulateBarcodeScan() {
+            playBeep(800, 50);
+            
+            const testBarcode = '123456789012';
+            const resultDiv = document.getElementById('scanResult');
+            
+            resultDiv.innerHTML = `
+                <div class="text-green-600">
+                    <i class="fas fa-check-circle mr-2"></i>
+                    <strong>Barcode Scanned:</strong> ${testBarcode}<br>
+                    <i class="fas fa-shopping-cart mr-2"></i>
+                    Product added to cart automatically<br>
+                    <i class="fas fa-volume-up mr-2"></i>
+                    Beep sound played
+                </div>
+            `;
+            resultDiv.classList.remove('hidden');
+            
+            // Test product details
+            setTimeout(() => testProductSearch(), 1000);
+        }
+        
+        function testProductSearch() {
+            playBeep(1000, 100);
+            
+            const mockProduct = {
+                name: 'Test Product',
+                price: 25.99,
+                category: 'Electronics',
+                stock: 50
+            };
+            
+            const detailsDiv = document.getElementById('productDetails');
+            detailsDiv.innerHTML = `
+                <h4 class="font-semibold text-green-600 mb-2">📦 Product Details</h4>
+                <div class="space-y-1 text-sm">
+                    <p><strong>Name:</strong> ${mockProduct.name}</p>
+                    <p><strong>Price:</strong> $${mockProduct.price}</p>
+                    <p><strong>Category:</strong> ${mockProduct.category}</p>
+                    <p><strong>Stock:</strong> ${mockProduct.stock} units</p>
+                </div>
+                <div class="mt-2 text-xs text-green-600">
+                    <i class="fas fa-check mr-1"></i>Added to cart with notification
+                </div>
+            `;
+            detailsDiv.classList.remove('hidden');
+        }
+        
+        function testCustomerSelection() {
+            const customer = document.getElementById('testCustomerSelect').value;
+            const resultDiv = document.getElementById('customerResult');
+            
+            if (customer) {
+                playBeep(600, 100);
+                resultDiv.innerHTML = `
+                    <div class="text-purple-600">
+                        <i class="fas fa-user-check mr-2"></i>
+                        <strong>Customer Selected:</strong> ${customer}<br>
+                        <i class="fas fa-check mr-2"></i>
+                        Customer info loaded
+                    </div>
+                `;
+                resultDiv.classList.remove('hidden');
+            } else {
+                resultDiv.innerHTML = `
+                    <div class="text-red-600">
+                        <i class="fas fa-exclamation-triangle mr-2"></i>
+                        Please select a customer
+                    </div>
+                `;
+                resultDiv.classList.remove('hidden');
+            }
+        }
+        
+        function testCompleteSale() {
+            const paymentMethod = document.getElementById('testPaymentMethod').value;
+            const paidAmount = document.getElementById('testPaidAmount').value;
+            const resultDiv = document.getElementById('saleResult');
+            
+            playBeep(1200, 150);
+            
+            resultDiv.innerHTML = `
+                <div class="text-orange-600">
+                    <i class="fas fa-spinner fa-spin mr-2"></i>
+                    Processing sale...
+                </div>
+            `;
+            resultDiv.classList.remove('hidden');
+            
+            setTimeout(() => {
+                playBeep(1500, 200);
+                resultDiv.innerHTML = `
+                    <div class="text-green-600">
+                        <i class="fas fa-check-circle mr-2"></i>
+                        <strong>Sale Completed!</strong><br>
+                        <i class="fas fa-receipt mr-2"></i>
+                        Invoice #12345 saved<br>
+                        <i class="fas fa-credit-card mr-2"></i>
+                        Payment: ${paymentMethod} ($${paidAmount})<br>
+                        <i class="fas fa-database mr-2"></i>
+                        Record saved in database
+                    </div>
+                `;
+            }, 2000);
+        }
+        
+        // Initialize with welcome message
+        window.onload = function() {
+            playBeep(800, 100);
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Edit Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .success { background: #d4edda; border-color: #c3e6cb; }
+        .error { background: #f8d7da; border-color: #f5c6cb; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+        .url { font-family: monospace; background: #f8f9fa; padding: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Customer Edit Functionality Test</h1>
+    
+    <div class="test-section">
+        <h2>Step 1: Test Main Customer Page</h2>
+        <p>Click below to open the correct customer page:</p>
+        <button onclick="openCustomerPage()">Open Customer Page (customers.php)</button>
+        <div id="customerPageResult"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Step 2: Test API Directly</h2>
+        <button onclick="testAPI()">Test Customer API</button>
+        <div id="apiResult"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Step 3: Test Edit Flow</h2>
+        <button onclick="testEditFlow()">Test Complete Edit Flow</button>
+        <div id="editFlowResult"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Current URL Check</h2>
+        <p><strong>Current URL:</strong> <span class="url" id="currentUrl"></span></p>
+        <p><strong>Should be:</strong> <span class="url">http://localhost/manzar-pos/customers.php</span></p>
+    </div>
+
+    <script>
+        // Show current URL
+        document.getElementById('currentUrl').textContent = window.location.href;
+        
+        function openCustomerPage() {
+            const resultDiv = document.getElementById('customerPageResult');
+            resultDiv.innerHTML = 'Opening customer page...';
+            
+            // Open in same tab
+            window.location.href = 'http://localhost/manzar-pos/customers.php';
+        }
+        
+        function testAPI() {
+            const resultDiv = document.getElementById('apiResult');
+            resultDiv.innerHTML = 'Testing API...';
+            
+            fetch('http://localhost/manzar-pos/api/customers.php?id=1', {
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            })
+            .then(response => {
+                resultDiv.innerHTML += '<br>Response status: ' + response.status;
+                if (!response.ok) {
+                    throw new Error('HTTP ' + response.status);
+                }
+                return response.text();
+            })
+            .then(text => {
+                resultDiv.innerHTML += '<br>Raw response: ' + text.substring(0, 200) + '...';
+                
+                try {
+                    const data = JSON.parse(text);
+                    resultDiv.innerHTML += '<br><strong>✅ Parsed JSON:</strong><br>' + JSON.stringify(data, null, 2);
+                    resultDiv.className = 'test-section success';
+                } catch (e) {
+                    resultDiv.innerHTML += '<br><strong>❌ JSON Parse Error:</strong> ' + e.message;
+                    resultDiv.className = 'test-section error';
+                }
+            })
+            .catch(error => {
+                resultDiv.innerHTML += '<br><strong>❌ Error:</strong> ' + error.message;
+                resultDiv.className = 'test-section error';
+            });
+        }
+        
+        function testEditFlow() {
+            const resultDiv = document.getElementById('editFlowResult');
+            resultDiv.innerHTML = 'Testing edit flow...';
+            
+            // Step 1: Open customer page in new window
+            const customerWindow = window.open('http://localhost/manzar-pos/customers.php', '_blank');
+            
+            resultDiv.innerHTML += '<br>✅ Opened customer page in new window';
+            resultDiv.innerHTML += '<br>📝 In that window:<br>';
+            resultDiv.innerHTML += '1. Click edit button on any customer<br>';
+            resultDiv.innerHTML += '2. Check if modal opens with data<br>';
+            resultDiv.innerHTML += '3. Make changes and click save<br>';
+            resultDiv.innerHTML += '4. Verify modal closes and data saves<br>';
+            resultDiv.className = 'test-section success';
+        }
+        
+        // Auto-check URL
+        if (window.location.href.includes('customers.php')) {
+            document.body.style.backgroundColor = '#fff3cd';
+            document.body.innerHTML += '<div style="background: #856404; color: white; padding: 10px; margin: 10px 0;">⚠️ WARNING: You are on customers.php (missing "u"). Please go to <a href="customers.php" style="color: yellow;">customers.php</a></div>';
+        }
+    </script>
+</body>
+</html>

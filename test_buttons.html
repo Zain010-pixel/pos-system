@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Invoice Button Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .btn { padding: 10px 20px; margin: 5px; border: none; border-radius: 5px; cursor: pointer; }
+        .btn-primary { background: #007bff; color: white; }
+        .btn-success { background: #28a745; color: white; }
+        .btn-danger { background: #dc3545; color: white; }
+        .btn-info { background: #17a2b8; color: white; }
+        .btn-warning { background: #ffc107; color: black; }
+        .test-result { margin: 10px 0; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Invoice Action Buttons Test</h1>
+    
+    <div id="testResults" class="test-result">
+        <p>Click the buttons below to test functionality...</p>
+    </div>
+    
+    <div>
+        <button onclick="testView()" class="btn btn-primary">Test View Invoice</button>
+        <button onclick="testPrint()" class="btn btn-success">Test Print Invoice</button>
+        <button onclick="testWhatsApp()" class="btn btn-info">Test WhatsApp</button>
+        <button onclick="testDownload()" class="btn btn-warning">Test Download</button>
+        <button onclick="testDelete()" class="btn btn-danger">Test Delete</button>
+    </div>
+    
+    <script>
+        function updateResult(message) {
+            document.getElementById('testResults').innerHTML = '<p>' + message + '</p>';
+        }
+        
+        function testView() {
+            updateResult('Testing View Invoice...');
+            try {
+                window.open('invoices.php?action=view&id=1', '_blank');
+                updateResult('✅ View Invoice test passed! Check if new tab opened.');
+            } catch (e) {
+                updateResult('❌ View Invoice test failed: ' + e.message);
+            }
+        }
+        
+        function testPrint() {
+            updateResult('Testing Print Invoice...');
+            try {
+                window.open('invoices.php?action=print&id=1', '_blank');
+                updateResult('✅ Print Invoice test passed! Check if new tab opened.');
+            } catch (e) {
+                updateResult('❌ Print Invoice test failed: ' + e.message);
+            }
+        }
+        
+        function testWhatsApp() {
+            updateResult('Testing WhatsApp...');
+            try {
+                var message = 'Test Invoice from MANZAR COMPUTER';
+                var whatsappUrl = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(message);
+                window.open(whatsappUrl, '_blank');
+                updateResult('✅ WhatsApp test passed! Check if WhatsApp opened.');
+            } catch (e) {
+                updateResult('❌ WhatsApp test failed: ' + e.message);
+            }
+        }
+        
+        function testDownload() {
+            updateResult('Testing Download...');
+            try {
+                window.location.href = 'invoices.php?action=download&id=1';
+                updateResult('✅ Download test passed! Check if file download started.');
+            } catch (e) {
+                updateResult('❌ Download test failed: ' + e.message);
+            }
+        }
+        
+        function testDelete() {
+            updateResult('Testing Delete...');
+            try {
+                if (confirm('Test: Are you sure you want to delete this test invoice?')) {
+                    updateResult('✅ Delete confirmation test passed!');
+                } else {
+                    updateResult('❌ Delete test cancelled by user.');
+                }
+            } catch (e) {
+                updateResult('❌ Delete test failed: ' + e.message);
+            }
+        }
+        
+        // Test page load
+        console.log('Test page loaded successfully!');
+        updateResult('✅ JavaScript is working! Click buttons to test invoice actions.');
+    </script>
+</body>
+</html>

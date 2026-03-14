@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Search Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f8fafc; }
+        .test-container { max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .search-box { width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 6px; font-size: 16px; margin-bottom: 20px; }
+        .search-box:focus { border-color: #3b82f6; outline: none; }
+        .results { max-height: 300px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 6px; }
+        .result-item { padding: 12px; border-bottom: 1px solid #f1f5f9; cursor: pointer; transition: background 0.2s; }
+        .result-item:hover { background: #f8fafc; }
+        .result-item:last-child { border-bottom: none; }
+        .status { padding: 10px; border-radius: 6px; margin: 10px 0; }
+        .success { background: #dcfce7; color: #166534; }
+        .error { background: #fef2f2; color: #dc2626; }
+        .info { background: #eff6ff; color: #1e40af; }
+        .debug { background: #f8fafc; padding: 10px; border-radius: 4px; font-family: monospace; font-size: 12px; margin: 10px 0; }
+        h1 { color: #1f2937; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🔍 Product Search Test</h1>
+        
+        <div class="info">
+            <strong>Instructions:</strong> Type in the search box below to test product search functionality
+        </div>
+        
+        <input type="text" id="productSearch" class="search-box" placeholder="Type to search products...">
+        
+        <div id="results" class="results" style="display: none;"></div>
+        
+        <div id="status" class="status info">Ready to test...</div>
+        
+        <div id="debug" class="debug"></div>
+    </div>
+
+    <script>
+        let searchTimeout;
+        
+        // Search function
+        function searchProducts(query) {
+            const resultsContainer = document.getElementById('results');
+            const statusDiv = document.getElementById('status');
+            const debugDiv = document.getElementById('debug');
+            
+            debugDiv.innerHTML = `Searching for: "${query}"`;
+            
+            if (query.length === 0) {
+                resultsContainer.style.display = 'none';
+                statusDiv.innerHTML = 'Type something to search...';
+                statusDiv.className = 'status info';
+                return;
+            }
+            
+            statusDiv.innerHTML = 'Searching...';
+            statusDiv.className = 'status info';
+            
+            fetch('sale.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `action=search_product&search=${encodeURIComponent(query)}`
+            })
+            .then(response => {
+                debugDiv.innerHTML += `<br>Response status: ${response.status}`;
+                return response.json();
+            })
+            .then(data => {
+                debugDiv.innerHTML += `<br>Response data: ${JSON.stringify(data, null, 2)}`;
+                
+                if (data.success) {
+                    displayResults(data.products);
+                    statusDiv.innerHTML = `Found ${data.products.length} products`;
+                    statusDiv.className = 'status success';
+                } else {
+                    statusDiv.innerHTML = `Search failed: ${data.message}`;
+                    statusDiv.className = 'status error';
+                }
+            })
+            .catch(error => {
+                debugDiv.innerHTML += `<br>Error: ${error.message}`;
+                statusDiv.innerHTML = `Network error: ${error.message}`;
+                statusDiv.className = 'status error';
+            });
+        }
+        
+        // Display results
+        function displayResults(products) {
+            const resultsContainer = document.getElementById('results');
+            
+            if (products.length === 0) {
+                resultsContainer.innerHTML = '<div class="result-item">No products found</div>';
+            } else {
+                resultsContainer.innerHTML = products.map(product => `
+                    <div class="result-item" onclick="selectProduct(${product.id}, '${product.name}', '${product.product_code}', ${product.sale_price}, ${product.stock})">
+                        <div style="font-weight: 500;">${product.name}</div>
+                        <div style="font-size: 14px; color: #64748b;">
+                            Code: ${product.product_code} • Price: ₹${product.sale_price} • Stock: ${product.stock}
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            resultsContainer.style.display = 'block';
+        }
+        
+        // Select product
+        function selectProduct(id, name, code, price, stock) {
+            const statusDiv = document.getElementById('status');
+            const debugDiv = document.getElementById('debug');
+            
+            statusDiv.innerHTML = `Selected: ${name} (ID: ${id})`;
+            statusDiv.className = 'status success';
+            debugDiv.innerHTML += `<br>Selected product: ${name}`;
+            
+            // Clear search
+            document.getElementById('productSearch').value = '';
+            document.getElementById('results').style.display = 'none';
+        }
+        
+        // Event listener
+        document.getElementById('productSearch').addEventListener('input', function(e) {
+            clearTimeout(searchTimeout);
+            const query = e.target.value.trim();
+            
+            searchTimeout = setTimeout(() => {
+                searchProducts(query);
+            }, 300); // Debounce search
+        });
+        
+        // Focus event to show recent products
+        document.getElementById('productSearch').addEventListener('focus', function() {
+            searchProducts(''); // Empty search to get recent products
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Simple .htaccess for PHP
+<IfModule mod_php7.c>
+    php_flag display_errors On
+    php_value error_reporting E_ALL
+    php_value max_execution_time 300
+    php_value memory_limit 256M
+</IfModule>

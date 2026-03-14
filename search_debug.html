@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Debug</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-gray-50 p-8">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-3xl font-bold mb-6">🔍 Search Functionality Debug</h1>
+        
+        <!-- Step 1: Check Database -->
+        <div class="bg-white rounded-lg shadow p-6 mb-6">
+            <h2 class="text-xl font-semibold mb-4">Step 1: Database Check</h2>
+            <button onclick="checkDatabase()" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">
+                Check Database
+            </button>
+            <div id="database-result" class="mt-4"></div>
+        </div>
+        
+        <!-- Step 2: Test AJAX -->
+        <div class="bg-white rounded-lg shadow p-6 mb-6">
+            <h2 class="text-xl font-semibold mb-4">Step 2: AJAX Test</h2>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium mb-2">Search Term:</label>
+                    <input type="text" id="test-search" value="keyboard" class="border rounded px-3 py-2 w-full">
+                </div>
+                <button onclick="testAJAX()" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded">
+                    Test AJAX Request
+                </button>
+                <div id="ajax-result" class="mt-4"></div>
+            </div>
+        </div>
+        
+        <!-- Step 3: Test Frontend -->
+        <div class="bg-white rounded-lg shadow p-6 mb-6">
+            <h2 class="text-xl font-semibold mb-4">Step 3: Frontend Test</h2>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium mb-2">Product Search (like sale.php):</label>
+                    <div style="position: relative;">
+                        <input type="text" id="productSearch" placeholder="🔍 Search products by name or code..." 
+                               class="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-lg pl-12 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-lg">
+                        <i data-lucide="search" class="w-5 h-5 absolute left-4 top-3.5 text-slate-400"></i>
+                    </div>
+                    <div id="searchResults" style="margin-top: 8px; background: white; border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); max-height: 200px; overflow-y: auto; display: none;">
+                        <!-- Results will be populated here -->
+                    </div>
+                </div>
+                <div id="frontend-result" class="mt-4"></div>
+            </div>
+        </div>
+        
+        <!-- Debug Console -->
+        <div class="bg-black text-green-400 p-4 rounded-lg font-mono text-sm h-64 overflow-y-auto">
+            <div id="debug-console">Debug console output will appear here...</div>
+        </div>
+    </div>
+
+    <script>
+        let debugConsole = document.getElementById('debug-console');
+        
+        function log(message) {
+            const timestamp = new Date().toLocaleTimeString();
+            debugConsole.innerHTML += `[${timestamp}] ${message}\n`;
+            debugConsole.scrollTop = debugConsole.scrollHeight;
+            console.log(message);
+        }
+        
+        function checkDatabase() {
+            log('=== CHECKING DATABASE ===');
+            const resultDiv = document.getElementById('database-result');
+            resultDiv.innerHTML = 'Checking database...';
+            
+            fetch('debug_database.php')
+            .then(response => response.text())
+            .then(data => {
+                log('Database check completed');
+                resultDiv.innerHTML = `<pre class="bg-gray-100 p-4 rounded text-sm">${data}</pre>`;
+            })
+            .catch(error => {
+                log('Database check failed: ' + error.message);
+                resultDiv.innerHTML = `<div class="text-red-600">Error: ${error.message}</div>`;
+            });
+        }
+        
+        function testAJAX() {
+            const searchTerm = document.getElementById('test-search').value;
+            log(`=== TESTING AJAX SEARCH ===`);
+            log(`Search term: ${searchTerm}`);
+            
+            const resultDiv = document.getElementById('ajax-result');
+            resultDiv.innerHTML = 'Testing AJAX...';
+            
+            const formData = new FormData();
+            formData.append('action', 'search_product');
+            formData.append('search', searchTerm);
+            
+            log('Making request to sale.php...');
+            
+            fetch('sale.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                log(`Response status: ${response.status}`);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                log('AJAX response received');
+                log(`Success: ${data.success}`);
+                log(`Products found: ${data.products ? data.products.length : 0}`);
+                
+                if (data.products && data.products.length > 0) {
+                    log('Sample products:');
+                    data.products.slice(0, 3).forEach(p => {
+                        log(`- ${p.name} (${p.product_code}) - Stock: ${p.stock}`);
+                    });
+                }
+                
+                resultDiv.innerHTML = `
+                    <div class="bg-green-100 p-4 rounded">
+                        <p class="text-green-800 font-semibold">✅ AJAX Success</p>
+                        <p class="text-green-700">Found ${data.products ? data.products.length : 0} products</p>
+                        <pre class="text-xs mt-2">${JSON.stringify(data, null, 2)}</pre>
+                    </div>
+                `;
+            })
+            .catch(error => {
+                log('AJAX error: ' + error.message);
+                resultDiv.innerHTML = `
+                    <div class="bg-red-100 p-4 rounded">
+                        <p class="text-red-800 font-semibold">❌ AJAX Error</p>
+                        <p class="text-red-700">${error.message}</p>
+                    </div>
+                `;
+            });
+        }
+        
+        // Frontend search functionality (copied from sale.php)
+        function setupEventListeners() {
+            log('Setting up event listeners...');
+            
+            const productSearchInput = document.getElementById('productSearch');
+            if (productSearchInput) {
+                log('Product search input found');
+                
+                productSearchInput.addEventListener('input', handleProductSearch);
+                productSearchInput.addEventListener('focus', handleProductSearchFocus);
+                
+                log('Event listeners attached');
+            } else {
+                log('ERROR: Product search input not found');
+            }
+        }
+        
+        function handleProductSearch(e) {
+            const query = e.target.value.trim();
+            log(`Product search input: ${query}`);
+            searchProducts(query);
+        }
+        
+        function handleProductSearchFocus(e) {
+            log('Product search focused - showing recent products');
+            searchProducts('');
+        }
+        
+        function searchProducts(query) {
+            const resultsContainer = document.getElementById('searchResults');
+            
+            log(`=== PRODUCT SEARCH DEBUG ===`);
+            log(`Searching for: ${query}`);
+            log(`Results container: ${resultsContainer ? 'found' : 'NOT FOUND'}`);
+            
+            if (!resultsContainer) {
+                log('ERROR: Search results container not found');
+                return;
+            }
+            
+            resultsContainer.innerHTML = '<div style="padding: 12px; text-align: center; color: #64748b;">Searching...</div>';
+            resultsContainer.style.display = 'block';
+            
+            const formData = new FormData();
+            formData.append('action', 'search_product');
+            formData.append('search', query);
+            
+            fetch('sale.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                log(`Response status: ${response.status}`);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                log(`Search response: success=${data.success}, products=${data.products ? data.products.length : 0}`);
+                
+                if (data.success) {
+                    displaySearchResults(data.products);
+                    resultsContainer.style.display = 'block';
+                } else {
+                    log(`Search failed: ${data.message}`);
+                    resultsContainer.innerHTML = `<div style="padding: 12px; color: #dc2626;">Error: ${data.message}</div>`;
+                }
+            })
+            .catch(error => {
+                log(`Search error: ${error.message}`);
+                resultsContainer.innerHTML = `<div style="padding: 12px; color: #dc2626;">Network error: ${error.message}</div>`;
+            });
+        }
+        
+        function displaySearchResults(products) {
+            const container = document.getElementById('searchResults');
+            
+            log(`Displaying ${products.length} products`);
+            
+            if (products.length === 0) {
+                container.innerHTML = '<div style="padding: 12px 16px; text-align: center; color: #64748b; font-size: 14px;">No products found</div>';
+                container.style.display = 'block';
+                return;
+            }
+            
+            container.innerHTML = products.map(product => {
+                const isOutOfStock = product.stock <= 0;
+                const stockStatus = isOutOfStock ? 'Out of Stock' : `Stock: ${product.stock}`;
+                const stockClass = isOutOfStock ? 'color: #dc2626;' : 'color: #16a34a;';
+                const itemStyle = isOutOfStock ? 'background: #f8fafc; cursor: not-allowed; opacity: 0.6;' : 'cursor: pointer;';
+                const clickAction = isOutOfStock ? 'log(\'Out of stock warning\')' : `selectProduct(${product.id}, '${product.name.replace(/'/g, "\\'")}', '${product.product_code}', ${product.sale_price}, ${product.stock})`;
+                
+                return `
+                    <div onclick="${clickAction}" 
+                         style="padding: 12px 16px; border-bottom: 1px solid #f1f5f9; transition: background-color 0.2s; ${itemStyle}">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div style="flex: 1;">
+                                <div style="font-weight: 500; color: #1e293b;">${product.name}</div>
+                                <div style="font-size: 14px; color: #64748b; margin-top: 4px;">
+                                    ${product.product_code} • <span style="${stockClass}">${stockStatus}</span>
+                                </div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-weight: 600; color: #1e293b;">₹${product.sale_price}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            container.style.display = 'block';
+            
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        }
+        
+        function selectProduct(productId, name, code, price, stock) {
+            log(`Product selected: ${name} (ID: ${productId})`);
+            document.getElementById('searchResults').style.display = 'none';
+            document.getElementById('productSearch').value = '';
+            
+            const resultDiv = document.getElementById('frontend-result');
+            resultDiv.innerHTML = `
+                <div class="bg-green-100 p-4 rounded">
+                    <p class="text-green-800 font-semibold">✅ Product Selected</p>
+                    <p class="text-green-700">${name} - ${code} - ₹${price}</p>
+                </div>
+            `;
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            log('Page loaded');
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+                log('Lucide icons initialized');
+            } else {
+                log('WARNING: Lucide not loaded');
+            }
+            
+            setupEventListeners();
+        });
+    </script>
+</body>
+</html>

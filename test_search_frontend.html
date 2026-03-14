@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-2xl font-bold mb-6">Search Functionality Test</h1>
+        
+        <!-- Product Search Test -->
+        <div class="bg-white p-6 rounded-lg shadow mb-6">
+            <h2 class="text-xl font-semibold mb-4">Product Search Test</h2>
+            <input type="text" id="productSearch" placeholder="Type to search products..." 
+                   class="w-full px-4 py-2 border rounded-lg mb-4">
+            <div id="productResults" class="border rounded-lg p-4 bg-gray-50"></div>
+        </div>
+        
+        <!-- Customer Search Test -->
+        <div class="bg-white p-6 rounded-lg shadow mb-6">
+            <h2 class="text-xl font-semibold mb-4">Customer Search Test</h2>
+            <input type="text" id="customerSearch" placeholder="Type to search customers..." 
+                   class="w-full px-4 py-2 border rounded-lg mb-4">
+            <div id="customerResults" class="border rounded-lg p-4 bg-gray-50"></div>
+        </div>
+        
+        <!-- Debug Info -->
+        <div class="bg-white p-6 rounded-lg shadow">
+            <h2 class="text-xl font-semibold mb-4">Debug Console</h2>
+            <div id="debugInfo" class="bg-black text-green-400 p-4 rounded font-mono text-sm h-64 overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <script>
+        function log(message) {
+            const debugDiv = document.getElementById('debugInfo');
+            debugDiv.innerHTML += new Date().toLocaleTimeString() + ': ' + message + '<br>';
+            debugDiv.scrollTop = debugDiv.scrollHeight;
+            console.log(message);
+        }
+
+        // Product Search Test
+        document.getElementById('productSearch').addEventListener('input', function(e) {
+            const query = e.target.value.trim();
+            log('Product search: ' + query);
+            
+            if (query.length > 0) {
+                testProductSearch(query);
+            } else {
+                document.getElementById('productResults').innerHTML = 'Type something to search...';
+            }
+        });
+
+        function testProductSearch(query) {
+            log('Making AJAX request for products...');
+            
+            fetch('test_search_ajax.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `action=search_product&search=${encodeURIComponent(query)}`
+            })
+            .then(response => {
+                log('Response status: ' + response.status);
+                return response.json();
+            })
+            .then(data => {
+                log('Response data: ' + JSON.stringify(data, null, 2));
+                
+                if (data.success) {
+                    displayProducts(data.products);
+                } else {
+                    document.getElementById('productResults').innerHTML = 'Error: ' + data.message;
+                }
+            })
+            .catch(error => {
+                log('Error: ' + error.message);
+                document.getElementById('productResults').innerHTML = 'Network error: ' + error.message;
+            });
+        }
+
+        function displayProducts(products) {
+            const resultsDiv = document.getElementById('productResults');
+            
+            if (products.length === 0) {
+                resultsDiv.innerHTML = 'No products found';
+                return;
+            }
+            
+            let html = '<h3 class="font-semibold mb-2">Found ' + products.length + ' products:</h3>';
+            html += '<div class="space-y-2">';
+            
+            products.forEach(product => {
+                html += `
+                    <div class="border p-3 rounded bg-white">
+                        <div class="font-semibold">${product.name}</div>
+                        <div class="text-sm text-gray-600">Code: ${product.product_code} | Stock: ${product.stock}</div>
+                        <div class="text-sm font-medium">Price: $${product.sale_price}</div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            resultsDiv.innerHTML = html;
+        }
+
+        // Customer Search Test
+        document.getElementById('customerSearch').addEventListener('input', function(e) {
+            const query = e.target.value.trim();
+            log('Customer search: ' + query);
+            
+            if (query.length > 0) {
+                testCustomerSearch(query);
+            } else {
+                document.getElementById('customerResults').innerHTML = 'Type something to search...';
+            }
+        });
+
+        function testCustomerSearch(query) {
+            log('Making AJAX request for customers...');
+            
+            fetch('test_search_ajax.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `action=get_customers&search=${encodeURIComponent(query)}`
+            })
+            .then(response => {
+                log('Response status: ' + response.status);
+                return response.json();
+            })
+            .then(data => {
+                log('Response data: ' + JSON.stringify(data, null, 2));
+                
+                if (data.success) {
+                    displayCustomers(data.customers);
+                } else {
+                    document.getElementById('customerResults').innerHTML = 'Error: ' + data.message;
+                }
+            })
+            .catch(error => {
+                log('Error: ' + error.message);
+                document.getElementById('customerResults').innerHTML = 'Network error: ' + error.message;
+            });
+        }
+
+        function displayCustomers(customers) {
+            const resultsDiv = document.getElementById('customerResults');
+            
+            if (customers.length === 0) {
+                resultsDiv.innerHTML = 'No customers found';
+                return;
+            }
+            
+            let html = '<h3 class="font-semibold mb-2">Found ' + customers.length + ' customers:</h3>';
+            html += '<div class="space-y-2">';
+            
+            customers.forEach(customer => {
+                html += `
+                    <div class="border p-3 rounded bg-white">
+                        <div class="font-semibold">${customer.name}</div>
+                        <div class="text-sm text-gray-600">Phone: ${customer.phone}</div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            resultsDiv.innerHTML = html;
+        }
+
+        // Initialize
+        log('Search test page loaded. Start typing in the search boxes...');
+    </script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Customer Edit</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .debug { background: #f0f0f0; padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .error { background: #ffebee; color: #c62828; }
+        .success { background: #e8f5e8; color: #2e7d32; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Customer Edit Debug</h1>
+    
+    <div class="debug">
+        <h3>Step 1: Test API Endpoint</h3>
+        <button onclick="testAPI()">Test API Call</button>
+        <div id="apiResult"></div>
+    </div>
+    
+    <div class="debug">
+        <h3>Step 2: Test Modal Elements</h3>
+        <button onclick="testModal()">Test Modal Elements</button>
+        <div id="modalResult"></div>
+    </div>
+    
+    <div class="debug">
+        <h3>Step 3: Test Edit Function</h3>
+        <button onclick="testEdit()">Test Edit Function</button>
+        <div id="editResult"></div>
+    </div>
+
+    <script>
+    function testAPI() {
+        const resultDiv = document.getElementById('apiResult');
+        resultDiv.innerHTML = 'Testing API...';
+        
+        fetch('api/customers.php?id=1', {
+            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        })
+        .then(response => {
+            resultDiv.innerHTML += '<br>Response status: ' + response.status;
+            return response.json();
+        })
+        .then(data => {
+            resultDiv.innerHTML += '<br><strong>API Response:</strong><br>';
+            resultDiv.innerHTML += '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+            resultDiv.className = 'debug success';
+        })
+        .catch(error => {
+            resultDiv.innerHTML += '<br><strong>Error:</strong> ' + error.message;
+            resultDiv.className = 'debug error';
+        });
+    }
+    
+    function testModal() {
+        const resultDiv = document.getElementById('modalResult');
+        const modal = document.getElementById('customerModal');
+        const title = document.getElementById('customerModalTitle');
+        const form = document.getElementById('customerForm');
+        
+        resultDiv.innerHTML = `
+            Modal element: ${modal ? '✅ Found' : '❌ Not found'}<br>
+            Title element: ${title ? '✅ Found' : '❌ Not found'}<br>
+            Form element: ${form ? '✅ Found' : '❌ Not found'}<br>
+            Customer ID field: ${document.getElementById('customerId') ? '✅ Found' : '❌ Not found'}<br>
+            Name field: ${document.querySelector('input[name="name"]') ? '✅ Found' : '❌ Not found'}
+        `;
+    }
+    
+    function testEdit() {
+        const resultDiv = document.getElementById('editResult');
+        
+        // Check if editCustomer function exists
+        if (typeof editCustomer === 'function') {
+            resultDiv.innerHTML = '✅ editCustomer function exists';
+        } else {
+            resultDiv.innerHTML = '❌ editCustomer function not found';
+        }
+    }
+    </script>
+    
+    <!-- Include the same modal structure as customers.php -->
+    <div id="customerModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+        <div class="bg-white rounded-lg p-6 max-w-md w-full mx-4">
+            <h3 class="text-lg font-semibold mb-4" id="customerModalTitle">Add Customer</h3>
+            <form id="customerForm" class="space-y-4">
+                <input type="hidden" id="customerId" name="id">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Name *</label>
+                    <input type="text" name="name" required class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

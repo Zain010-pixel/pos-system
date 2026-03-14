@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Clock & Sidebar</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .clock-time { font-size: 24px; font-weight: bold; color: #00f3ff; }
+        .clock-date { font-size: 16px; color: #666; }
+        button { padding: 10px 20px; margin: 10px; background: #06b6d4; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #0891b2; }
+        .sidebar { width: 256px; height: 200px; background: #1e293b; color: white; padding: 20px; transition: width 0.3s; }
+        .sidebar.collapsed { width: 60px; }
+        .mobile-menu-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 40; }
+        .mobile-menu-overlay.active { display: block; }
+        .sidebar.mobile-open { transform: translateX(0); }
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); }
+        }
+    </style>
+</head>
+<body>
+    <h1>Clock & Sidebar Test</h1>
+    
+    <div class="clock-container">
+        <div class="clock-time" id="liveClock">00:00:00 AM</div>
+        <div class="clock-date" id="liveDate">Sunday, 22 Feb 2026</div>
+    </div>
+    
+    <button onclick="toggleSidebar()">Toggle Sidebar</button>
+    
+    <div class="mobile-menu-overlay" onclick="toggleSidebar()"></div>
+    <div class="sidebar" id="sidebar">
+        <h3>Sidebar</h3>
+        <p>This is the sidebar content.</p>
+    </div>
+    
+    <script>
+        // Live Clock Update Function
+        function updateClock() {
+            const now = new Date();
+            const hours = now.getHours();
+            const minutes = now.getMinutes();
+            const seconds = now.getSeconds();
+            
+            // 12-hour format
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            const displayHours = hours % 12 || 12;
+            
+            // Format time
+            const timeStr = 
+                String(displayHours).padStart(2, '0') + ':' +
+                String(minutes).padStart(2, '0') + ':' +
+                String(seconds).padStart(2, '0') + ' ' + ampm;
+            
+            // Format date
+            const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+            const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+            const dateStr = days[now.getDay()] + ', ' + now.getDate() + ' ' + months[now.getMonth()] + ' ' + now.getFullYear();
+            
+            // Direct DOM manipulation
+            const clockEl = document.getElementById('liveClock');
+            const dateEl = document.getElementById('liveDate');
+            
+            if (clockEl) {
+                clockEl.innerText = timeStr;
+                clockEl.textContent = timeStr;
+                console.log('Clock updated to:', timeStr);
+            } else {
+                console.error('Clock element not found');
+            }
+            
+            if (dateEl) {
+                dateEl.innerText = dateStr;
+                dateEl.textContent = dateStr;
+                console.log('Date updated to:', dateStr);
+            } else {
+                console.error('Date element not found');
+            }
+        }
+
+        // Sidebar toggle with dynamic width
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const body = document.body;
+            const overlay = document.querySelector('.mobile-menu-overlay');
+            
+            if (window.innerWidth <= 768) {
+                // Mobile behavior
+                sidebar.classList.toggle('mobile-open');
+                overlay.classList.toggle('active');
+                console.log('Mobile sidebar toggled');
+            } else {
+                // Desktop behavior
+                if (sidebar.style.width === '60px') {
+                    sidebar.style.width = '256px';
+                    sidebar.classList.remove('collapsed');
+                    body.classList.remove('sidebar-collapsed');
+                    console.log('Desktop sidebar expanded');
+                } else {
+                    sidebar.style.width = '60px';
+                    sidebar.classList.add('collapsed');
+                    body.classList.add('sidebar-collapsed');
+                    console.log('Desktop sidebar collapsed');
+                }
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Page loaded, initializing...');
+            
+            // Test if elements can be updated
+            const testClock = document.getElementById('liveClock');
+            const testDate = document.getElementById('liveDate');
+            
+            if (testClock && testDate) {
+                testClock.textContent = 'TEST TIME';
+                testDate.textContent = 'TEST DATE';
+                console.log('Test update successful');
+                
+                // Clear test after 1 second
+                setTimeout(() => {
+                    updateClock();
+                    setInterval(updateClock, 1000);
+                    console.log('Clock started');
+                }, 1000);
+            } else {
+                console.error('Clock elements not found');
+            }
+            
+            // Initialize sidebar state
+            const sidebar = document.getElementById('sidebar');
+            const body = document.body;
+            const overlay = document.querySelector('.mobile-menu-overlay');
+            
+            // Set initial sidebar state based on screen size
+            if (window.innerWidth <= 768) {
+                // Mobile: sidebar is hidden by default
+                sidebar.classList.remove('mobile-open');
+                overlay.classList.remove('active');
+                body.classList.add('sidebar-collapsed');
+                console.log('Mobile sidebar initialized');
+            } else {
+                // Desktop: sidebar is visible by default
+                sidebar.style.width = '256px';
+                body.classList.remove('sidebar-collapsed');
+                console.log('Desktop sidebar initialized');
+            }
+            
+            // Handle window resize
+            window.addEventListener('resize', function() {
+                if (window.innerWidth <= 768) {
+                    // Switch to mobile mode
+                    sidebar.style.width = '';
+                    sidebar.classList.remove('mobile-open');
+                    overlay.classList.remove('active');
+                    body.classList.add('sidebar-collapsed');
+                    console.log('Switched to mobile mode');
+                } else {
+                    // Switch to desktop mode
+                    overlay.classList.remove('active');
+                    if (!body.classList.contains('sidebar-collapsed')) {
+                        sidebar.style.width = '256px';
+                    } else {
+                        sidebar.style.width = '60px';
+                    }
+                    console.log('Switched to desktop mode');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

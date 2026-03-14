@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Barcode Scanner Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-2xl mx-auto">
+        <h1 class="text-2xl font-bold mb-4">🔥 Automated Barcode Scanner Test</h1>
+        
+        <div class="bg-white rounded-lg shadow p-6">
+            <div class="mb-4">
+                <div class="flex items-center space-x-2 px-3 py-2 bg-green-100 border border-green-300 rounded-lg">
+                    <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                    <span class="text-green-700 font-medium text-sm">Scanner Active</span>
+                </div>
+            </div>
+            
+            <div class="mb-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                <div class="flex items-start space-x-2">
+                    <i class="fas fa-info-circle text-blue-600 mt-0.5"></i>
+                    <div class="text-sm text-blue-800">
+                        <p class="font-medium mb-1">🔥 Automated Scanner Active</p>
+                        <p class="text-xs">Simply scan any barcode with your scanner - products will be automatically added to cart. No clicking required!</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Last Scanned Barcode:</label>
+                    <input type="text" id="barcodeResult" readonly class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-50">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Status:</label>
+                    <div id="status" class="p-3 bg-gray-100 rounded-lg text-sm">Ready to scan...</div>
+                </div>
+                
+                <button onclick="testScan()" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                    <i class="fas fa-barcode mr-2"></i>Test Scan (Simulate)
+                </button>
+                
+                <button onclick="testAPI()" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">
+                    <i class="fas fa-search mr-2"></i>Test API with Sample Barcode
+                </button>
+            </div>
+        </div>
+        
+        <div id="productInfo" class="mt-4 bg-white rounded-lg shadow p-6 hidden">
+            <h3 class="font-semibold text-lg mb-3">📦 Product Information</h3>
+            <div id="productDetails"></div>
+        </div>
+    </div>
+
+    <script>
+        let barcodeBuffer = '';
+        let barcodeTimeout;
+        
+        // Initialize scanner
+        document.addEventListener('keydown', function(e) {
+            // Ignore if typing in input
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+                return;
+            }
+            
+            // Barcode scanners send numbers quickly
+            if (e.key >= '0' && e.key <= '9') {
+                clearTimeout(barcodeTimeout);
+                barcodeBuffer += e.key;
+                
+                // Show scanning
+                document.getElementById('status').innerHTML = '<div class="text-blue-600">🔍 Scanning: ' + barcodeBuffer + '</div>';
+                playBeepSound();
+                
+                // Reset buffer after 100ms
+                barcodeTimeout = setTimeout(() => {
+                    barcodeBuffer = '';
+                    document.getElementById('status').innerHTML = '<div class="text-gray-600">Ready to scan...</div>';
+                }, 100);
+            } else if (e.key === 'Enter' && barcodeBuffer.length > 0) {
+                e.preventDefault();
+                const barcode = barcodeBuffer.trim();
+                barcodeBuffer = '';
+                
+                document.getElementById('barcodeResult').value = barcode;
+                document.getElementById('status').innerHTML = '<div class="text-green-600">✅ Barcode detected: ' + barcode + '</div>';
+                
+                // Test with API
+                testBarcodeAPI(barcode);
+                playSuccessSound();
+            }
+        });
+        
+        function playBeepSound() {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = 800;
+            oscillator.type = 'sine';
+            
+            gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.05);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.05);
+        }
+        
+        function playSuccessSound() {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = 1200;
+            oscillator.type = 'sine';
+            
+            gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.1);
+        }
+        
+        function testScan() {
+            // Simulate a barcode scan
+            const testBarcode = '123456789012';
+            document.getElementById('barcodeResult').value = testBarcode;
+            document.getElementById('status').innerHTML = '<div class="text-green-600">✅ Simulated scan: ' + testBarcode + '</div>';
+            testBarcodeAPI(testBarcode);
+            playSuccessSound();
+        }
+        
+        function testAPI() {
+            const testBarcode = '123456789';
+            document.getElementById('barcodeResult').value = testBarcode;
+            testBarcodeAPI(testBarcode);
+        }
+        
+        function testBarcodeAPI(barcode) {
+            document.getElementById('status').innerHTML = '<div class="text-blue-600">🔍 Searching for product...</div>';
+            
+            fetch('http://localhost/manzar-pos/api/billing.php?action=search_barcode&barcode=' + encodeURIComponent(barcode))
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success && data.product) {
+                        showProductInfo(data.product);
+                        document.getElementById('status').innerHTML = '<div class="text-green-600">✅ Product found!</div>';
+                    } else {
+                        document.getElementById('status').innerHTML = '<div class="text-red-600">❌ Product not found</div>';
+                        document.getElementById('productInfo').classList.add('hidden');
+                    }
+                })
+                .catch(error => {
+                    document.getElementById('status').innerHTML = '<div class="text-red-600">❌ API Error: ' + error + '</div>';
+                    console.error('API Error:', error);
+                });
+        }
+        
+        function showProductInfo(product) {
+            const productInfo = document.getElementById('productInfo');
+            const productDetails = document.getElementById('productDetails');
+            
+            productDetails.innerHTML = `
+                <div class="space-y-2">
+                    <p><strong>Name:</strong> ${product.name}</p>
+                    <p><strong>Price:</strong> $${parseFloat(product.sale_price || 0).toFixed(2)}</p>
+                    <p><strong>Category:</strong> ${product.category || 'N/A'}</p>
+                    <p><strong>Stock:</strong> ${product.stock || 0} units</p>
+                    <p><strong>Product Code:</strong> ${product.product_code || 'N/A'}</p>
+                </div>
+            `;
+            
+            productInfo.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>

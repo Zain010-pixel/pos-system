@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>URL Check</title>
+</head>
+<body>
+    <h1>Customer Management URLs</h1>
+    
+    <p><strong>Correct URL:</strong> 
+        <a href="http://localhost/manzar-pos/customers.php">http://localhost/manzar-pos/customers.php</a>
+    </p>
+    
+    <p><strong>Incorrect URL (what you might be using):</strong> 
+        <a href="http://localhost/manzar-pos/customers.php">http://localhost/manzar-pos/customers.php</a>
+    </p>
+    
+    <h2>Test Both URLs:</h2>
+    <button onclick="window.open('http://localhost/manzar-pos/customers.php', '_blank')">
+        Open Correct URL (customers.php)
+    </button>
+    
+    <button onclick="window.open('http://localhost/manzar-pos/customers.php', '_blank')">
+        Open Incorrect URL (customers.php)
+    </button>
+    
+    <script>
+    // Check current URL
+    if (window.location.href.includes('customers.php')) {
+        document.body.style.backgroundColor = '#ffebee';
+        document.body.innerHTML += '<h2 style="color: red;">⚠️ You are on the WRONG URL! Use customers.php (with "u")</h2>';
+    } else if (window.location.href.includes('customers.php')) {
+        document.body.style.backgroundColor = '#e8f5e8';
+        document.body.innerHTML += '<h2 style="color: green;">✅ You are on the CORRECT URL!</h2>';
+    }
+    </script>
+</body>
+</html>
